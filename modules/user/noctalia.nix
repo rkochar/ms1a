@@ -49,6 +49,11 @@
         automation.enabled = false;
       };
 
+      brightness = {
+        enable_ddcutil = true;
+        minimum_brightness = 0.05;
+      };
+
       bar.main = {
         position = "top";
         thickness = 32;
@@ -79,6 +84,7 @@
           "tray"
           "notifications"
           "network"
+	  "brightness"
           "volume"
           "control-center"
         ];
@@ -125,7 +131,7 @@
 
           suspend = {
             enabled = true;
-            timeout = 1800;
+            timeout = 900;
             action = "lock_and_suspend";
           };
         };
