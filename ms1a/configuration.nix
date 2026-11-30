@@ -19,6 +19,7 @@ in
       ./../modules/system/hyprland.nix
       ./../modules/system/greetd.nix
       # ./../modules/system/vpn.nix
+      ./../modules/system/firefox.nix
     ];
 
   # Bootloader.
@@ -36,6 +37,9 @@ in
     # Zen kernel https://nixos.wiki/wiki/Linux_kernel
     kernelPackages = pkgs.linuxKernel.packages.linux_zen;
   };
+
+  # Added for Hyprland/Noctalia to control Brightness of external monitors
+  hardware.i2c.enable = true;
 
   networking.hostName = "ms1a";
   # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
@@ -76,10 +80,6 @@ in
     };
   };
 
-  # Install firefox.
-  # TODO: what does rgb need?
-  programs.firefox.enable = true;
-
   programs.zsh.enable = true;
   fonts.packages = with pkgs; [ meslo-lgs-nf ];
 
@@ -92,6 +92,7 @@ in
     wget
     wireguard-tools
     pciutils
+    ddcutil
   ];
 
   # List services that you want to enable:
